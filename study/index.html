@@ -1,0 +1,1383 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>我的学习 | crepcom的博客</title><meta name="author" content="纪雪晖"><meta name="copyright" content="纪雪晖"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#F6F8FD"><meta name="description" content="一条脱离了高级趣味的蛆。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="我的学习">
+<meta property="og:url" content="https://crepcom430827.github.io/study/index.html">
+<meta property="og:site_name" content="crepcom的博客">
+<meta property="og:description" content="一条脱离了高级趣味的蛆。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://crepcom430827.github.io/library/pig.svg">
+<meta property="article:published_time" content="2026-12-30T14:39:19.750Z">
+<meta property="article:modified_time" content="2026-12-30T14:39:19.750Z">
+<meta property="article:author" content="纪雪晖">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://crepcom430827.github.io/library/pig.svg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/library/pig.svg"><link rel="canonical" href="https://crepcom430827.github.io/study/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#141928')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F6F8FD')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '我的学习',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/library/site.css"><link rel="stylesheet" href="/library/study.css"><meta name="generator" content="Hexo 8.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/library/pig.svg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">131</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">10</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-book"></i><span> 知识库</span></a></div><div class="menus_item"><a class="site-page" href="/study/"><i class="fa-fw fas fa-bookmark"></i><span> 我的学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/#research"><i class="fa-fw fas fa-dna"></i><span> 科研</span></a></div><div class="menus_item"><a class="site-page" href="/quiz/"><i class="fa-fw fas fa-pen-to-square"></i><span> 刷题</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://crepcom-grade-private.vercel.app/"><i class="fa-fw fas fa-lock"></i><span> 我的成绩</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="page type-study" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/library/pig.svg" alt="Logo"><span class="site-name">crepcom的博客</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-book"></i><span> 知识库</span></a></div><div class="menus_item"><a class="site-page" href="/study/"><i class="fa-fw fas fa-bookmark"></i><span> 我的学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/#research"><i class="fa-fw fas fa-dna"></i><span> 科研</span></a></div><div class="menus_item"><a class="site-page" href="/quiz/"><i class="fa-fw fas fa-pen-to-square"></i><span> 刷题</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://crepcom-grade-private.vercel.app/"><i class="fa-fw fas fa-lock"></i><span> 我的成绩</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><h1 class="title-seo">我的学习</h1></header><main class="layout hide-aside" id="content-inner"><div><div class="study-area personal">
+  <header class="course-head">
+    <span class="organ"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#book"/></svg></span>
+    <div>
+      <h1>我的学习</h1>
+      <span class="storage-note">阅读进度与收藏保存在当前浏览器中</span>
+    </div>
+    <a class="study-start" href="/#courses"><span>浏览课程</span><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#arrow"/></svg></a>
+  </header>
+  <div class="study-filters" role="group" aria-label="学习记录">
+    
+      <button type="button" data-tab="recent" aria-pressed="false">最近阅读<small></small></button>
+    
+      <button type="button" data-tab="saved" aria-pressed="false">我的收藏<small></small></button>
+    
+      <button type="button" data-tab="done" aria-pressed="false">已读笔记<small></small></button>
+    
+    <select class="study-subject" aria-label="按科目筛选">
+      <option value="">全部科目</option>
+      
+        <option>其他</option>
+      
+        <option>呼吸系统</option>
+      
+        <option>rna-seq</option>
+      
+        <option>内分泌系统</option>
+      
+        <option>泌尿系统</option>
+      
+        <option>消化系统</option>
+      
+        <option>生殖系统</option>
+      
+        <option>精神病学</option>
+      
+    </select>
+  </div>
+  <section class="personal-list study-card">
+    
+      <div class="lesson-row" data-note="测试">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/29/测试/">Test</a>
+  <span class="lesson-meta">其他</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="hello-world">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/29/hello-world/">Hello World</a>
+  <span class="lesson-meta">其他</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/呼吸系统免疫">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/呼吸系统免疫/">呼吸系统免疫</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="RNA-seq/生信学习（一） 26.1.30">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/30/RNA-seq/生信学习（一） 26.1.30/">RNA-seq 复现（一）</a>
+  <span class="lesson-meta">rna-seq</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/呼吸系统病理">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/呼吸系统病理/">呼吸系统病理</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/呼吸系统症状学">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/呼吸系统症状学/">呼吸系统症状学</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/呼吸系统药理">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/呼吸系统药理/">呼吸系统药理</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/呼吸衰竭">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/呼吸衰竭/">呼吸衰竭</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/呼吸系统遗传基础">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/呼吸系统遗传基础/">呼吸系统遗传学</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/慢性支气管炎与COPD">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/慢性支气管炎与COPD/">COPD</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/哮喘">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/哮喘/">哮喘</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/社区获得性肺炎（CAP）">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/社区获得性肺炎（CAP）/">CAP</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/呼吸调控与睡眠呼吸暂停">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/呼吸调控与睡眠呼吸暂停/">睡眠呼吸暂停</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/肺栓塞">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/肺栓塞/">肺栓塞</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/肺癌">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/肺癌/">肺癌</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/胸膜疾病">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/胸膜疾病/">胸膜疾病</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/肺结核">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/肺结核/">肺结核</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/胸部损伤">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/胸部损伤/">胸部损伤</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/10.甲亢">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/10.甲亢/">甲亢</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/11.甲状旁腺功能亢进和骨质疏松症">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/11.甲状旁腺功能亢进和骨质疏松症/">甲旁亢</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/12.肾上腺、垂体组胚">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/12.肾上腺、垂体组胚/">肾上腺、垂体组胚</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/间质性肺病">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/08/呼吸系统-2025秋/间质性肺病/">间质性肺病</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/14.肾上腺皮质激素类药物">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/14.肾上腺皮质激素类药物/">肾上腺皮质类药物药理</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/13.肾上腺内分泌">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/13.肾上腺内分泌/">肾上腺内分泌生理</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/15.皮质醇增多症">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/15.皮质醇增多症/">皮质醇增多症</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/17.垂体瘤及垂体功能减退">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/17.垂体瘤及垂体功能减退/">垂体疾病</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/2.内分泌的形态结构">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/2.内分泌的形态结构/">内分泌解剖</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/3.胰岛内分泌">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/3.胰岛内分泌/">胰岛内分泌生理</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/16.原发性醛固酮增多症">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/16.原发性醛固酮增多症/">原发性醛固酮增多症</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/4.胰岛、甲状腺、甲状旁腺组胚">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/4.胰岛、甲状腺、甲状旁腺组胚/">胰岛-甲状腺组胚</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/3.下丘脑-垂体及松果体内分泌">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/3.下丘脑-垂体及松果体内分泌/">中枢内分泌生理</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/5.降糖药物的药理学基础">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/5.降糖药物的药理学基础/">降糖药药理学</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/7.甲状腺、甲状旁腺的内分泌">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/7.甲状腺、甲状旁腺的内分泌/">甲状腺内分泌生理</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/6.糖尿病">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/6.糖尿病/">糖尿病</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/8.甲状腺素和抗甲状腺药物">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/8.甲状腺素和抗甲状腺药物/">甲状腺药物药理</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/低血糖 —— CBL">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/低血糖 —— CBL/">CBL记录 - 低血糖症</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/9.甲状腺常见疾病病理">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/9.甲状腺常见疾病病理/">甲状腺疾病病理</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/甲状腺炎症及甲减 —— CBL">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/甲状腺炎症及甲减 —— CBL/">CBL记录 - 甲减</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/甲亢 —— CBL">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/甲亢 —— CBL/">CBL记录 - 甲亢</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/14.急性肾间质肾炎">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/14.急性肾间质肾炎/">急性肾间质肾炎</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="内分泌系统-2026春/糖尿病 —— CBL">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/内分泌系统-2026春/糖尿病 —— CBL/">CBL记录 - 糖尿病</a>
+  <span class="lesson-meta">内分泌系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/10.酸碱平衡紊乱">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/10.酸碱平衡紊乱/">酸碱平衡紊乱病理</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/13.肾小球疾病">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/13.肾小球疾病/">肾小球疾病</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/11.急性肾损伤生理">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/11.急性肾损伤生理/">急性肾损伤 - 病生理</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/16.慢性肾脏病">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/16.慢性肾脏病/">慢性肾脏病</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/18.泌尿和男生殖系结核">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/18.泌尿和男生殖系结核/">泌尿和男生殖系结核</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/15.急性肾损伤">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/15.急性肾损伤/">急性肾损伤</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/12.肾小球疾病病理">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/12.肾小球疾病病理/">肾小球疾病 - 病理</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/17.泌尿系统影像学">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/17.泌尿系统影像学/">泌尿系统影像学</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/21.泌尿系统损伤">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/21.泌尿系统损伤/">泌尿系统损伤</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/20.泌尿系统结石">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/20.泌尿系统结石/">泌尿系统结石</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/19.泌尿系统梗阻">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/19.泌尿系统梗阻/">泌尿系统梗阻</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/22.泌尿系统肿瘤">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/22.泌尿系统肿瘤/">泌尿系统肿瘤</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/5.泌尿系统功能（二）">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/5.泌尿系统功能（二）/">泌尿系统生理（二）</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/3.泌尿系统组胚 —— 肾的组织结构">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/3.泌尿系统组胚 —— 肾的组织结构/">泌尿系统组胚</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/23.补：肿瘤病理">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/23.补：肿瘤病理/">泌尿系统肿瘤病理</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/4.泌尿系统功能（一）">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/4.泌尿系统功能（一）/">泌尿系统生理（一）</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/7.肾脏病总论">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/7.肾脏病总论/">肾脏病-总论</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/6.泌尿系统药理学">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/6.泌尿系统药理学/">泌尿系统药理</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/8.泌尿外科总论">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/8.泌尿外科总论/">泌尿外科-总论</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/9.水电解质平衡紊乱">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/9.水电解质平衡紊乱/">水电解质紊乱病理</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/12.胆道疾病">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/04/消化系统-2025秋/12.胆道疾病/">胆道疾病笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/0.消化系统总论">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/30/消化系统-2025秋/0.消化系统总论/">消化系统-2025秋-总论/个人钦点</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/10.肝硬化">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/04/消化系统-2025秋/10.肝硬化/">肝硬化笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="泌尿系统-2026春/慢性肾脏病 —— CBL">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/泌尿系统-2026春/慢性肾脏病 —— CBL/">CBL记录 - 慢性肾脏病</a>
+  <span class="lesson-meta">泌尿系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/1.GERD">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/30/消化系统-2025秋/1.GERD/">胃食管反流病笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/11.肝脏疾病与肝癌">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/04/消化系统-2025秋/11.肝脏疾病与肝癌/">肝癌笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/14.急腹症">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/04/消化系统-2025秋/14.急腹症/">急腹症笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/13.腹外疝">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/04/消化系统-2025秋/13.腹外疝/">腹外疝笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/2.食管癌">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/04/消化系统-2025秋/2.食管癌/">食管癌笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/15.消化道出血">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/04/消化系统-2025秋/15.消化道出血/">消化道出血笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/5.IBD">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2025/11/23/消化系统-2025秋/5.IBD/">炎症性肠病（IBD）笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/3.消化道溃疡">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2025/11/22/消化系统-2025秋/3.消化道溃疡/">消化道溃疡笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/6.结直肠肿瘤">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2025/11/22/消化系统-2025秋/6.结直肠肿瘤/">结直肠肿瘤笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/4.胃癌">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2025/11/23/消化系统-2025秋/4.胃癌/">胃癌笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/a.胃部病理">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/05/消化系统-2025秋/a.胃部病理/">胃部病理笔记-基础</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/7.肠梗阻">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2025/11/23/消化系统-2025秋/7.肠梗阻/">肠梗阻笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/9.胰腺肿瘤">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2025/11/23/消化系统-2025秋/9.胰腺肿瘤/">胰腺肿瘤笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/d.胰腺疾病实验室诊断">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/05/消化系统-2025秋/d.胰腺疾病实验室诊断/">胰腺疾病实验室诊断-诊断学</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/b.肠病理">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/05/消化系统-2025秋/b.肠病理/">肠病理笔记-基础</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/8.胰腺炎">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2025/11/23/消化系统-2025秋/8.胰腺炎/">胰腺炎笔记</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/e.肝胆疾病生化检验">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/04/消化系统-2025秋/e.肝胆疾病生化检验/">肝胆疾病生化检验-诊断学</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/1.生殖系统导论及生殖系统发生">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/1.生殖系统导论及生殖系统发生/">生殖系统导论及胚胎学</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/12.子宫肿瘤（一）">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/12.子宫肿瘤（一）/">子宫肿瘤（一）</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/f.肝功能不全">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/04/消化系统-2025秋/f.肝功能不全/">肝功能不全-病生理</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="消化系统-2025秋/消化系统药理学">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/01/06/消化系统-2025秋/消化系统药理学/">消化系统药理学笔记-基础</a>
+  <span class="lesson-meta">消化系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/11.卵巢肿瘤">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/11.卵巢肿瘤/">卵巢肿瘤</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/10.AUB">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/10.AUB/">AUB</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/13.宫颈肿瘤">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/13.宫颈肿瘤/">宫颈肿瘤</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/12.子宫肿瘤（二）">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/12.子宫肿瘤（二）/">子宫肿瘤（二）</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/14.子宫腺肌症、异位症">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/14.子宫腺肌症、异位症/">子宫腺肌症、异位症</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/16.乳腺疾病">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/16.乳腺疾病/">乳腺疾病</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/15.生殖系统炎症">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/15.生殖系统炎症/">生殖系统炎症</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/17.损伤性疾病（POP）">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/17.损伤性疾病（POP）/">POP</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/22.妊娠总论">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/22.妊娠总论/">妊娠总论</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/18.损伤性疾病（SUI）">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/18.损伤性疾病（SUI）/">SUI</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/20.生育力降低">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/20.生育力降低/">生育力降低</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/2.生殖系统解剖">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/2.生殖系统解剖/">生殖系统解剖</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/19.生育调节总论">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/19.生育调节总论/">生育调节总论</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/23.妊娠生理、围产保健">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/23.妊娠生理、围产保健/">妊娠生理</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/25.胎儿疾病">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/25.胎儿疾病/">胎儿疾病</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/26.高危妊娠">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/26.高危妊娠/">高危妊娠</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/24.正常分娩与异常分娩">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/24.正常分娩与异常分娩/">正常分娩与异常分娩</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/27.妊娠期高血压">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/27.妊娠期高血压/">妊娠期高血压</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/29.产前出血">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/29.产前出血/">产前出血</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/3.生殖系统病理">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/3.生殖系统病理/">生殖系统病理</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/28.流产早产">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/28.流产早产/">流产早产</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/30.产后出血">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/30.产后出血/">产后出血</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/21.计划生育">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/21.计划生育/">计划生育</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/4.卵巢组胚">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/4.卵巢组胚/">卵巢组织学</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/5.卵巢功能调节">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/5.卵巢功能调节/">卵巢生理</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/7.子宫乳腺组胚">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/7.子宫乳腺组胚/">子宫乳腺组织学</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/8.闭经">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/8.闭经/">闭经</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="生殖系统-2026春/9.PCOS">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/生殖系统-2026春/9.PCOS/">PCOS</a>
+  <span class="lesson-meta">生殖系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/10.精神分裂症">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/10.精神分裂症/">精神分裂症</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/11.双相及相关障碍">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/11.双相及相关障碍/">双相及相关障碍</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/13.焦虑及恐惧相关障碍">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/13.焦虑及恐惧相关障碍/">焦虑及恐惧相关障碍</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/14.强迫相关障碍">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/14.强迫相关障碍/">强迫相关障碍</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/12.抑郁障碍">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/12.抑郁障碍/">抑郁障碍</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/15.应激相关障碍">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/15.应激相关障碍/">应激相关障碍</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/16.会诊联络精神医学">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/16.会诊联络精神医学/">会诊联络精神病学</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/3.精神医学症状学">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/3.精神医学症状学/">精神病症状学</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/4.精神科病史采集与精神检查">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/4.精神科病史采集与精神检查/">精神病病史采集与精神检查</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/5.临床心理学">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/5.临床心理学/">临床心理学</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/6.精神疾病药理学基础">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/6.精神疾病药理学基础/">精神病药理学</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/精神检查问诊提纲">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/精神检查问诊提纲/">精神检查 - 问诊提纲</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/2.精神科临床诊疗相关的心理学基础">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/2.精神科临床诊疗相关的心理学基础/">精神病学心理学</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/7.精神疾病环路障碍机制">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/7.精神疾病环路障碍机制/">精神病环路障碍机制</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/9.神经发育障碍-II">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/9.神经发育障碍-II/">神经发育障碍（下）</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="精神病学-2026春/9.神经发育障碍-I">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/07/精神病学-2026春/9.神经发育障碍-I/">神经发育障碍（上）</a>
+  <span class="lesson-meta">精神病学</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+      <div class="lesson-row" data-note="呼吸系统-2025秋/支气管扩张症">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#check"/></svg></button>
+  <a class="lesson-link" href="/2026/08/26/呼吸系统-2025秋/支气管扩张症/">支气管扩张症</a>
+  <span class="lesson-meta">呼吸系统</span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#bookmark"/></svg></button>
+</div>
+
+    
+  </section>
+  <div class="study-empty study-card" hidden></div>
+  <noscript>请启用 JavaScript 查看本机的学习记录。</noscript>
+</div>
+</div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 纪雪晖</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"><script>(async () => {
+  const showKatex = () => {
+    document.querySelectorAll('#article-container .katex').forEach(el => el.classList.add('katex-show'))
+  }
+
+  if (!window.katex_js_css) {
+    window.katex_js_css = true
+    await btf.getCSS('https://cdn.jsdelivr.net/npm/katex@0.16.28/dist/katex.min.css')
+    if (false) {
+      await btf.getScript('https://cdn.jsdelivr.net/npm/katex@0.16.28/dist/contrib/copy-tex.min.js')
+    }
+  }
+
+  showKatex()
+})()</script></div><script defer src="/library/site.js"></script><script defer src="/library/study.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

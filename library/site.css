@@ -57,7 +57,7 @@ body { font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; backg
 [data-theme=light] .sun-icon, [data-theme=dark] .moon-icon { display: none; }
 #footer { background: transparent; }
 #footer::before { display: none; }
-#footer #footer-wrap, #footer #footer-wrap a { color: var(--muted); }
+#footer .footer-other, #footer .footer-other a, #footer .footer-copyright { color: var(--muted); }
 
 /* The landing page is a pre-rendered Hexo page, without the blog sidebar. */
 .type-library #content-inner.layout {
