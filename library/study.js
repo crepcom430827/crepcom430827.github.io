@@ -8,8 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const tools = $('.lesson-tools')
   const shelf = $('.personal')
   const syllabus = $('.syllabus')
+  const topic = $('.topic')
+  const tags = $('.tag-directory')
   const resume = $('.continue-line')
-  if (!tools && !resume && !syllabus && !shelf) return
+  if (!tools && !resume && !syllabus && !shelf && !topic && !tags) return
 
   function storageWarning() {
     persistent = false
@@ -111,23 +113,78 @@ document.addEventListener('DOMContentLoaded', () => {
   const contents = all('.outline a[href^="#"]')
   let filter = '全部'
   const state = row => get(row.dataset.note)
+  const tagCards = all('.tag-card').map(card => ({ card, ids: JSON.parse(card.dataset.ids) }))
+  function showTags() {
+    for (const {card, ids} of tagCards) {
+      const done = ids.filter(id => get(id).done).length
+      const meter = $('.tag-progress', card)
+      meter.hidden = done === 0
+      meter.style.width = 100 * done / ids.length + '%'
+      meter.title = '已读 ' + done + ' / ' + ids.length + ' 篇'
+      $('.tag-total', card).textContent = done ? '已读 ' + done + '/' + ids.length : ids.length + ' 篇'
+    }
+  }
+  if (tags) {
+    const input = $('.tag-search input')
+    const normalize = text => text.toLowerCase().replace(/[\s_-]+/g, '')
+    function findTags() {
+      const query = normalize(input.value)
+      let count = 0
+      for (const section of all('.tag-section')) {
+        const cards = all('.tag-card', section)
+        let visible = 0
+        for (const card of cards) {
+          const text = $('h2', section).firstChild.textContent + $('.tag-caption', card).textContent
+          card.hidden = !normalize(text).includes(query)
+          if (!card.hidden) visible++
+        }
+        $('h2 small', section).textContent = visible
+        section.hidden = !visible
+        count += visible
+      }
+      $('.study-empty', tags).hidden = count > 0
+      $('.tag-result').textContent = query && count ? '找到 ' + count + ' 个标签' : ''
+    }
+    input.oninput = findTags
+    input.onkeydown = event => {
+      if (!event.isComposing && event.key === 'Enter') {
+        const matches = all('.tag-card:not([hidden])')
+        const exact = matches.find(card => normalize($('strong', card).textContent) === normalize(input.value))
+        if (exact) exact.click()
+        else if (matches.length === 1) matches[0].click()
+        else if (!matches.length) $('.study-empty [data-search]', tags).click()
+      }
+    }
+    $('.study-empty [data-search]', tags).addEventListener('click', () => {
+      const search = $('.search-head input')
+      search.value = input.value.trim()
+      $('.search-head select').value = ''
+      search.dispatchEvent(new Event('input'))
+    })
+    findTags()
+  }
   function syncFold() {
     if (fold) fold.textContent = units.some(u => !u.hidden && u.open) ? '全部收起' : '全部展开'
   }
 
-  function showCourse() {
-    for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter))
+  function showStart() {
     const done = rows.filter(row => state(row).done).length
-    const percent = Math.round(done / rows.length * 100)
-    $('.meter-ring').style.setProperty('--percent', percent + '%')
-    $('.meter-ring b').textContent = percent + '%'
-    $('.course-meter small').textContent = '已读 ' + done + ' / ' + rows.length + ' 篇'
     const reading = rows.filter(row => !state(row).done && state(row).at).sort((a,b) => state(b).at - state(a).at)[0]
     const next = reading || rows.find(row => !state(row).done) || rows[0]
     const start = $('.study-start')
     start.href = $('.lesson-link', next).href
     start.title = $('.lesson-link', next).textContent
     $('span', start).textContent = done === rows.length ? '从头复习' : reading || done ? '继续阅读' : '开始阅读'
+    return done
+  }
+
+  function showCourse() {
+    for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter))
+    const done = showStart()
+    const percent = Math.round(done / rows.length * 100)
+    $('.meter-ring').style.setProperty('--percent', percent + '%')
+    $('.meter-ring b').textContent = percent + '%'
+    $('.course-meter small').textContent = '已读 ' + done + ' / ' + rows.length + ' 篇'
 
     for (const row of rows) {
       const info = state(row)
@@ -146,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
     syncFold()
     const empty = $('.study-empty')
     empty.hidden = !fold.hidden
-    empty.textContent = filter === '未读' ? '本课程已全部读完。' : '这门课还没有收藏。点击笔记右侧的书签即可收藏。'
+    empty.textContent = filter === '未读' ? '这个标签下的笔记已全部读完。' : '暂无收藏。点击笔记右侧的书签即可收藏。'
   }
 
   function selectFilter(value) {
@@ -208,6 +265,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function refresh() {
+    if (tags) showTags()
+    if (topic) showStart()
     if (tools) syncButtons(tools)
     if (resume) showHome()
     for (const row of rows) syncButtons(row)
