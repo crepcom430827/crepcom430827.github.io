@@ -1,14 +1,19 @@
 <% const types = ['基础医学', '临床医学', 'CBL 病例'].filter(type => course.lessons.some(item => item.type === type)) %>
 <div class="study-area syllabus">
   <div class="study-breadcrumb">
-    <a href="/#courses">医学课程</a><span>／</span><%= course.name %>
+    <a href="/tags/">全部标签</a><span>／</span>
+    <% if (directory.has(course.year)) { %>
+      <a href="<%= directory.get(course.year).url %>"><%= course.year %></a><span>／</span>
+    <% } %>
+    <%= course.name %>
     <a href="/study/#saved"><%- icon('bookmark') %> 我的收藏</a>
   </div>
   <header class="course-head">
     <span class="organ <%= course.icon %>"><%- icon(course.icon) %></span>
     <div>
       <h1><%= course.name %></h1>
-      <span><%= [course.term, course.year, course.groups.length + ' 个章节', course.count + ' 篇笔记'].filter(Boolean).join('　·　') %></span>
+      <% const unit = !course.semester ? ' 个章节' : course.groups.every(g => g.url) ? ' 门课程' : ' 个分组' %>
+      <span><%= [course.term, course.year, course.groups.length + unit, course.count + ' 篇笔记'].filter(Boolean).join('　·　') %></span>
     </div>
     <a href="<%= course.lessons[0].url %>" class="study-start"><span>开始阅读</span><%- icon('arrow') %></a>
   </header>
@@ -19,7 +24,7 @@
           <div class="meter-ring"><b>0%</b></div>
           <div><strong>学习进度</strong><small></small></div>
         </div>
-        <h2>章节导航</h2>
+        <h2><%= course.semester ? '科目导航' : '章节导航' %></h2>
         <% course.groups.forEach((group, i) => { %>
           <a href="#unit-<%= i+1 %>"><span><%= group.title %></span><small></small></a>
         <% }) %>
@@ -37,6 +42,7 @@
         <details class="unit study-card" open id="unit-<%= i+1 %>">
           <summary>
             <b><%= String(i+1).padStart(2,'0') %></b><%= group.title %>
+            <% if (group.url) { %><a class="open-course" href="<%= group.url %>">课程目录 ↗</a><% } %>
             <small><%= group.items.length %> 篇</small><%- icon('down') %>
           </summary>
           <% for (const item of group.items) { %>

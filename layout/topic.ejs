@@ -1,0 +1,36 @@
+<div class="study-area topic">
+  <div class="study-breadcrumb">
+    <a href="/tags/">全部标签</a><span>／</span><%= tag.name %>
+    <a href="/study/#saved"><%- icon('bookmark') %> 我的收藏</a>
+  </div>
+  <header class="course-head">
+    <span class="organ <%= tag.icon %>"><%- icon(tag.icon) %></span>
+    <div>
+      <h1><%= tag.name %></h1>
+      <span>科研与自学　·　<%= tag.count %> 篇笔记</span>
+    </div>
+    <a href="<%= tag.items[0].url %>" class="study-start"><span>开始阅读</span><%- icon('arrow') %></a>
+  </header>
+  <div class="topic-grid">
+    <section>
+      <h2>笔记列表</h2>
+      <% for (const item of tag.items) { %>
+        <article class="study-card">
+          <%- include('note-row', {item: { ...item, type: item.date }}) %>
+          <% if (item.excerpt) { %><p><%= item.excerpt %></p><% } %>
+          <a class="topic-read" href="<%= item.url %>">阅读全文 <%- icon('arrow') %></a>
+        </article>
+      <% } %>
+    </section>
+    <% if (tag.related.length) { %>
+      <aside>
+        <h2>相关标签</h2>
+        <div class="study-card">
+          <% for (const related of tag.related) { %>
+            <a href="<%= related.url %>"><span>#</span> <%= related.name %><%- icon('arrow') %></a>
+          <% } %>
+        </div>
+      </aside>
+    <% } %>
+  </div>
+</div>

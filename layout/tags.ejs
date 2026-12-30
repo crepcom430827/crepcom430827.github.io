@@ -1,0 +1,36 @@
+<div class="study-area tag-directory">
+  <header class="course-head">
+    <span class="organ tag-symbol" aria-hidden="true">#</span>
+    <div>
+      <h1>全部标签</h1>
+      <span><%= count %> 个标签　·　<%= taggedCount %> 篇笔记</span>
+    </div>
+    <label class="tag-search">
+      <%- icon('search') %>
+      <input type="search" placeholder="查找标签、学期或课程" aria-label="查找标签、学期或课程" autocomplete="off">
+    </label>
+  </header>
+  <% for (const group of groups) { %>
+    <section class="tag-section">
+      <h2><%= group.title %><small><%= group.entries.length %></small></h2>
+      <div class="tag-grid">
+        <% for (const tag of group.entries) { %>
+          <a class="tag-card study-card" href="<%= tag.url %>" data-ids="<%= JSON.stringify(tag.ids) %>">
+            <span class="organ <%= tag.icon %>"><%- icon(tag.icon) %></span>
+            <span class="tag-caption">
+              <strong><%= tag.name %></strong>
+              <span title="<%= tag.hint %>"><%= tag.hint %></span>
+            </span>
+            <span class="tag-total"><%= tag.count %> 篇</span>
+            <%- icon('arrow') %>
+            <span class="tag-progress" hidden></span>
+          </a>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
+  <div class="study-card study-empty" hidden>
+    没有匹配的标签。<button type="button" data-search>搜索笔记全文 <%- icon('arrow') %></button>
+  </div>
+  <p class="tag-result" role="status"></p>
+</div>

@@ -71,8 +71,77 @@ hexo.locals.set('curriculum', () => {
       course, previous: lessons[i - 1], next: lessons[i + 1], position: i + 1
     }))
   }
-  return { courses, navigation }
+  return { courses, navigation, ...buildTags(hexo.locals.get('tags').toArray(), courses) }
 })
+
+const displayTag = name => name.toLowerCase() === 'rna-seq' ? 'RNA-seq' : name
+
+function topicPreview(post) {
+  if (post.password || post.encrypt) return ''
+  const intro = post.content.split(/<\/h[1-6]>/i)[1] || post.content
+  const paragraph = intro.match(/<p\b[^>]*>[\s\S]*?<\/p>/i)?.[0]
+  const text = plainText(post.excerpt || post.description || paragraph || post.content)
+  return text.length > 170 ? text.slice(0, 170) + '…' : text
+}
+
+// Derive membership from Hexo's tags, not from the current ten-post page.
+function buildTags(tags, courses) {
+  const directory = new Map()
+  const uniqueNotes = new Set()
+  for (const tag of tags) {
+    if (!tag.length) continue
+    const posts = tag.posts.sort('-date').toArray()
+    const ids = posts.map(noteId)
+    ids.forEach(id => uniqueNotes.add(id))
+    const related = new Map()
+    for (const post of posts) {
+      for (const other of post.tags.toArray()) {
+        if (other.name !== tag.name) related.set(other.name, { name: displayTag(other.name), url: '/' + other.path })
+      }
+    }
+    const info = {
+      name: displayTag(tag.name), url: '/' + tag.path, count: posts.length, ids,
+      related: [...related.values()]
+    }
+    const course = courses.get(tag.name)
+    if (course) {
+      Object.assign(info, { kind: '医学课程', icon: course.icon, hint: [course.year, course.term].filter(Boolean).join(' · ') })
+    } else if (/^大[一二三四五六七八九十][上下]$/.test(tag.name)) {
+      const remaining = new Set(ids)
+      const groups = []
+      for (const subject of Object.keys(subjects)) {
+        const member = courses.get(subject)
+        if (!member) continue
+        const items = member.lessons.filter(item => remaining.delete(item.id))
+        if (items.length) groups.push({ title: member.name, url: member.url, term: member.term, items })
+      }
+      const extra = posts.filter(post => remaining.has(noteId(post))).map(note)
+      if (extra.length) groups.push({ title: '其他笔记', items: extra })
+      const terms = [...new Set(groups.map(g => g.term).filter(Boolean))]
+      const term = terms.join('、')
+      Object.assign(info, {
+        kind: '学期', semester: true, icon: tag.name.endsWith('上') ? 'book' : 'grid',
+        term, groups, lessons: groups.flatMap(g => g.items),
+        hint: [term, groups.map(g => g.title).join('、')].filter(Boolean).join(' · ')
+      })
+    } else {
+      Object.assign(info, {
+        kind: '科研与自学', icon: tag.name === '自学' ? 'pen' : 'dna',
+        hint: posts[0].title, items: posts.map(post => ({
+          ...note(post), date: post.date.format('YYYY-MM-DD'), excerpt: topicPreview(post)
+        }))
+      })
+    }
+    directory.set(tag.name, info)
+  }
+  const order = Object.keys(subjects)
+  const groups = ['学期', '医学课程', '科研与自学'].map(title => ({
+    title,
+    entries: [...directory.values()].filter(t => t.kind === title).sort((a,b) =>
+      order.indexOf(a.name) - order.indexOf(b.name) || a.name.localeCompare(b.name, 'zh-u-co-stroke'))
+  })).filter(group => group.entries.length)
+  return { directory, groups, taggedCount: uniqueNotes.size }
+}
 
 // Only index rendered posts. Strip markup and exclude scripts, hidden math
 // duplicates and line numbers. Keep adjacent inline spans together.
@@ -127,12 +196,17 @@ hexo.extend.filter.register('template_locals', locals => {
     locals.body = render('profile', { config, theme: locals.theme, count: site.posts.length, courses: catalog.size })
     return locals
   }
-  const course = catalog.get(page.tag)
-  if (course) {
-    // Render the full outline at existing tag URLs, including old pagination links.
-    page.type = 'syllabus'
+  const { directory, groups, taggedCount } = site.curriculum
+  if (page.type === 'tags') {
+    locals.body = render('tags', { groups, count: directory.size, taggedCount })
+    return locals
+  }
+  const tag = directory.get(page.tag)
+  if (tag) {
+    const course = tag.semester ? tag : catalog.get(page.tag)
+    page.type = course ? 'syllabus' : 'topic'
     page.toc = false
-    locals.body = render('course', { course })
+    locals.body = course ? render('course', { course, directory }) : render('topic', { tag })
     return locals
   }
   if (page.layout === 'post') {

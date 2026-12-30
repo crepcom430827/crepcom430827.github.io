@@ -1065,10 +1065,10 @@ css_prefix: true
 inject:
   head:
     - <link rel="stylesheet" href="/library/site.css">
-    - <link rel="stylesheet" href="/library/study.css">
+    - <link rel="stylesheet" href="/library/study.css?v=tags1">
   bottom:
     - <script defer src="/library/site.js"></script>
-    - <script defer src="/library/study.js"></script>
+    - <script defer src="/library/study.js?v=tags1"></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work
