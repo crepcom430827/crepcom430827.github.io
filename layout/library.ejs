@@ -1,0 +1,70 @@
+<% const icon = id => '<svg aria-hidden="true" class="lib-icon"><use href="/library/icons.svg#' + id + '"/></svg>' %>
+<div class="library">
+  <section class="farm">
+    <div class="farm-picture" aria-hidden="true"></div>
+    <div class="farm-copy">
+      <h1><%= page.title %></h1>
+      <p><%= config.description %></p>
+      <button type="button" class="farm-search" data-search>
+        <%- icon('search') %>搜索疾病、药物、知识点…<kbd>Ctrl K</kbd>
+      </button>
+      <div class="farm-links">
+        <a href="/archives/"><%- icon('book') %><b><%= count %></b> 篇笔记</a>
+        <a href="#courses"><%- icon('grid') %><b><%= courses.length %></b> 门课程</a>
+        <a href="/quiz/"><%- icon('pen') %>知练刷题<% if (questions) { %> · <b><%= questions %></b> 题<% } %> ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="section-heading">
+      <h2><%- icon('book') %>医学课程</h2>
+      <span><%= page.course_intro %></span>
+      <div class="terms" role="group" aria-label="按学期筛选">
+        <% for (const year of ['', ...years]) { %>
+          <button type="button" data-term="<%= year %>" aria-pressed="<%= !year %>"><%= year || '全部' %></button>
+        <% } %>
+      </div>
+    </div>
+    <div class="course-grid">
+      <% for (const course of courses) { %>
+        <a class="course" data-year="<%= course.year %>" href="<%= course.url %>">
+          <span class="organ <%= course.icon %>"><%- icon(course.icon) %></span>
+          <div>
+            <strong><%= course.name %></strong>
+            <span><%= course.count %> 篇笔记<% if (course.term) { %>　·　<%= course.term %><% } %></span>
+          </div>
+          <%- icon('arrow') %>
+        </a>
+      <% } %>
+    </div>
+  </section>
+
+  <div class="library-lower">
+    <section>
+      <div class="section-heading">
+        <h2><%- icon('history') %>最近更新</h2>
+        <a href="/archives/">全部归档 <%- icon('arrow') %></a>
+      </div>
+      <div class="library-list">
+        <% for (const post of recent) { %>
+          <a href="<%= post.url %>"><small><%= post.subject %></small><span><%= post.title %></span><time><%= post.date %></time></a>
+        <% } %>
+      </div>
+    </section>
+    <section id="research">
+      <div class="section-heading"><h2><%- icon('dna') %>科研与自学</h2></div>
+      <div class="library-list">
+        <p><%= page.research_intro %></p>
+        <% for (const [label, name] of [...page.research, ...page.essays.filter(([,name]) => tags.has(name))]) {
+          const tag = tags.get(name)
+          if (tag?.length) { %>
+            <a href="/<%= tag.path %>"><span><%= label %></span><small><%= tag.length %> 篇笔记</small><%- icon('arrow') %></a>
+          <% } else { %>
+            <div><span><%= label %></span><small>待更新</small></div>
+          <% }
+        } %>
+      </div>
+    </section>
+  </div>
+</div>
