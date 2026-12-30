@@ -1,0 +1,7 @@
+<div class="lesson-row" data-note="<%= item.id %>">
+  <button type="button" data-done aria-label="标记已读" aria-pressed="false"><%- icon('check') %></button>
+  <a class="lesson-link" href="<%= item.url %>"><%= item.title %></a>
+  <span class="lesson-meta<%= item.type === 'CBL 病例' ? ' case' : '' %>"><%= item.type || item.subject %></span>
+  <span class="read-status"></span>
+  <button type="button" data-save aria-label="收藏笔记" aria-pressed="false"><%- icon('bookmark') %></button>
+</div>

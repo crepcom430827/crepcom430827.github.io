@@ -208,6 +208,46 @@ document.addEventListener('DOMContentLoaded', () => {
   if ($('#readmode')) {
     $('#post-info').insertAdjacentHTML('afterbegin', `<button class="reading-toggle" type="button">${icon('book')} 专注阅读</button>`)
     $('.reading-toggle').onclick = () => $('#readmode').click()
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="focus-controls" role="group" aria-label="专注阅读设置">
+        <button type="button" data-size="-1" aria-label="减小字号" title="减小字号">A−</button>
+        <button type="button" data-size="0" title="恢复默认字号" aria-label="恢复默认字号"></button>
+        <button type="button" data-size="1" aria-label="增大字号" title="增大字号">A+</button>
+        <button type="button" class="focus-theme" aria-label="切换明暗主题" title="切换明暗主题">${icon('moon')}${icon('sun')}</button>
+        <button type="button" class="focus-exit" title="退出专注阅读 (Esc)">退出</button>
+      </div>`)
+    const sizes = [16, 18, 20, 22, 24]
+    let size = 18
+    try {
+      const saved = Number(localStorage.getItem('crepcom.font'))
+      if (sizes.includes(saved)) size = saved
+    } catch { /* Use the default for this visit. */ }
+    const applySize = () => {
+      article.style.setProperty('--focus-size', size + 'px')
+      $('[data-size="0"]').textContent = size
+      $('[data-size="-1"]').disabled = size === sizes[0]
+      $('[data-size="1"]').disabled = size === sizes.at(-1)
+    }
+    applySize()
+    for (const button of document.querySelectorAll('.focus-controls [data-size]')) {
+      button.onclick = () => {
+        const anchor = [...article.children].find(el => el.getBoundingClientRect().bottom > 60)
+        const before = anchor?.getBoundingClientRect().top
+        const step = Number(button.dataset.size)
+        size = step ? sizes[sizes.indexOf(size) + step] : 18
+        applySize()
+        if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' })
+        window.dispatchEvent(new Event('resize'))
+        try { localStorage.setItem('crepcom.font', size) } catch { /* Session only. */ }
+      }
+    }
+    $('.focus-theme').onclick = () => $('#darkmode').click()
+    $('.focus-exit').onclick = () => $('.exit-readmode')?.click()
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !$('dialog[open]')) $('.exit-readmode')?.click()
+    })
+    new MutationObserver(() => window.dispatchEvent(new Event('resize')))
+      .observe(document.body, { attributes: true, attributeFilter: ['class'] })
   }
   // Optional Obsidian callouts in new notes. Leave all other quotations intact.
   const labels = { note: '核心知识点', tip: '临床思维', important: '考试重点', warning: '易错点' }

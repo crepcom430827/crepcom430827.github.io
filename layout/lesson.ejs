@@ -1,0 +1,22 @@
+<div class="lesson-tools" data-note="<%= id %>">
+  <% if (nav) { %>
+    <a href="<%= nav.course.url %>"><%- icon('grid') %> <%= nav.course.name %>目录</a>
+    <span><%= nav.position %> / <%= nav.course.count %></span>
+  <% } else { %>
+    <a href="/study/"><%- icon('book') %> 我的学习</a>
+  <% } %>
+  <button type="button" data-done aria-pressed="false"><%- icon('check') %><span>标记已读</span></button>
+  <button type="button" data-save aria-pressed="false"><%- icon('bookmark') %><span>收藏</span></button>
+</div>
+<%- content %>
+<% if (nav) { %>
+  <nav class="lesson-nav" aria-label="同科笔记">
+    <% if (nav.previous) { %>
+      <a href="<%= nav.previous.url %>" rel="prev"><small>← 上一篇</small><%= nav.previous.title %></a>
+    <% } %>
+    <a href="<%= nav.course.url %>"><%- icon('grid') %> 课程目录</a>
+    <% if (nav.next) { %>
+      <a href="<%= nav.next.url %>" rel="next"><small>下一篇 →</small><%= nav.next.title %></a>
+    <% } %>
+  </nav>
+<% } %>

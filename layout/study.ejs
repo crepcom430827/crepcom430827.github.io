@@ -1,0 +1,28 @@
+<div class="study-area personal">
+  <header class="course-head">
+    <span class="organ"><%- icon('book') %></span>
+    <div>
+      <h1>我的学习</h1>
+      <span class="storage-note">阅读进度与收藏保存在当前浏览器中</span>
+    </div>
+    <a class="study-start" href="/#courses"><span>浏览课程</span><%- icon('arrow') %></a>
+  </header>
+  <div class="study-filters" role="group" aria-label="学习记录">
+    <% for (const [id, title] of [['recent','最近阅读'],['saved','我的收藏'],['done','已读笔记']]) { %>
+      <button type="button" data-tab="<%= id %>" aria-pressed="false"><%= title %><small></small></button>
+    <% } %>
+    <select class="study-subject" aria-label="按科目筛选">
+      <option value="">全部科目</option>
+      <% for (const subject of new Set(notes.map(item => item.subject))) { %>
+        <option><%= subject %></option>
+      <% } %>
+    </select>
+  </div>
+  <section class="personal-list study-card">
+    <% for (const item of notes) { %>
+      <%- include('note-row', {item}) %>
+    <% } %>
+  </section>
+  <div class="study-empty study-card" hidden></div>
+  <noscript>请启用 JavaScript 查看本机的学习记录。</noscript>
+</div>

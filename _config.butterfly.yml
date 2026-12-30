@@ -19,6 +19,7 @@ nav:
 
 menu:
   知识库: / || fas fa-book
+  我的学习: /study/ || fas fa-bookmark
   分类: /categories/ || fas fa-folder-open
   标签: /tags/ || fas fa-tags
   归档: /archives/ || fas fa-archive
@@ -1064,8 +1065,10 @@ css_prefix: true
 inject:
   head:
     - <link rel="stylesheet" href="/library/site.css">
+    - <link rel="stylesheet" href="/library/study.css">
   bottom:
     - <script defer src="/library/site.js"></script>
+    - <script defer src="/library/study.js"></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work
