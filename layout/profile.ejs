@@ -1,12 +1,19 @@
 <section class="study-area study-card profile-card">
-  <div class="profile-landscape" aria-hidden="true"></div>
+  <div class="profile-colophon">
+    <span class="seal-stamp">著者小传</span>
+    <span class="profile-edition">CREPCOM.INK · 文库藏本</span>
+  </div>
   <div class="profile-intro">
-    <img src="<%= theme.avatar.img %>" alt="<%= config.author %>的头像">
-    <h1><%= config.author %></h1>
-    <p><%= config.description %></p>
+    <div class="profile-header">
+      <img src="<%= theme.avatar.img %>" alt="<%= config.author %>的头像">
+      <div>
+        <h1><%= config.author %></h1>
+        <p><%= config.description %></p>
+      </div>
+    </div>
     <nav aria-label="文章与联系方式">
-      <a href="/#courses"><%- icon('book') %><%= courses %> 门医学课程</a>
-      <a href="/archives/"><%- icon('history') %><%= count %> 篇笔记</a>
+      <a href="/#courses">医科卷目 · <%= courses %> 卷</a>
+      <a href="/archives/">笔记总目 · <%= count %> 篇</a>
       <% for (const value of Object.values(theme.social)) {
         const [href, title] = value.split('||').map(text => text.trim()) %>
         <a href="<%= href %>"><%= title %> ↗</a>

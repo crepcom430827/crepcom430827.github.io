@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="14" fill="#4759ca"/>
-  <g stroke="#202f73" stroke-width="1.8" stroke-linejoin="round" fill="#ffd1c5">
-    <path d="M10 21 6 11Q6 6 18 12Q24 10 30 12Q42 6 42 11L38 21C49 44 0 44 10 21Z"/>
-    <circle cx="16" cy="23" r="6"/><circle cx="32" cy="23" r="6"/><path d="M22 22Q24 20 26 22"/>
-    <ellipse cx="24" cy="30" rx="6.5" ry="4.7" fill="#fc999e"/>
-    <path d="M16 22v2m16-2v2m-10 5v2m4-2v2" stroke-linecap="round"/>
+  <rect width="48" height="48" rx="3" fill="#b2382a"/>
+  <rect x="3.5" y="3.5" width="41" height="41" rx="1.5" fill="none" stroke="#f6f2e9" stroke-width="1.2" opacity=".78"/>
+  <g stroke="#f6f2e9" stroke-width="1.85" stroke-linejoin="round" fill="none">
+    <path d="M10 21 6 11Q6 6 18 12Q24 10 30 12Q42 6 42 11L38 21C49 44 0 44 10 21Z" fill="#b2382a"/>
+    <circle cx="16" cy="23" r="5.6"/><circle cx="32" cy="23" r="5.6"/><path d="M21.6 22.2Q24 20.2 26.4 22.2"/>
+    <ellipse cx="24" cy="30.2" rx="6.2" ry="4.4"/>
+    <path d="M16 22v2m16-2v2m-10 5.2v2m4-2v2" stroke-linecap="round"/>
   </g>
 </svg>

@@ -1,27 +1,36 @@
+<% const numerals = ['壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾'] %>
 <div class="library">
-  <section class="farm">
-    <div class="farm-picture" aria-hidden="true"></div>
-    <div class="farm-copy">
-      <h1><%= page.title %></h1>
-      <p><%= config.description %></p>
+  <section class="masthead">
+    <div class="masthead-main">
+      <div class="masthead-title-row">
+        <% if (config.subtitle) { %><span class="seal-stamp"><%= config.subtitle %></span><% } %>
+        <h1><%= page.title %></h1>
+      </div>
+      <p class="masthead-desc"><%= config.description %></p>
       <button type="button" class="farm-search" data-search>
-        <%- icon('search') %>搜索疾病、药物、知识点…<kbd>Ctrl K</kbd>
+        <%- icon('search') %><span>寻检疾病、药物、知识点…</span><kbd>Ctrl K</kbd>
       </button>
       <div class="farm-links">
-        <a href="/archives/"><%- icon('book') %><b><%= count %></b> 篇笔记</a>
-        <a href="#courses"><%- icon('grid') %><b><%= courses.length %></b> 门课程</a>
-        <a href="/quiz/"><%- icon('pen') %>知练刷题<% if (questions) { %> · <b><%= questions %></b> 题<% } %> ↗</a>
+        <a href="/archives/">藏卷 <b><%= count %></b> 篇</a>
+        <a href="#courses">医科 <b><%= courses.length %></b> 卷</a>
+        <a href="/quiz/">知练刷题<% if (questions) { %> · <b><%= questions %></b> 题<% } %> ↗</a>
       </div>
+    </div>
+    <div class="masthead-colophon" aria-hidden="true">
+      <span>临床医学</span>
+      <span>基础组胚</span>
+      <span>格物生信</span>
     </div>
   </section>
 
   <div class="continue-line" data-notes="<%= JSON.stringify(notes) %>" hidden>
-    <%- icon('history') %><b>继续阅读</b><a class="resume-link"></a>
-    <a href="/study/#saved"><%- icon('bookmark') %> 我的收藏</a>
+    <b>续读</b><a class="resume-link"></a>
+    <a href="/study/#saved"><%- icon('bookmark') %> 藏书签</a>
   </div>
+
   <section id="courses">
     <div class="section-heading">
-      <h2><%- icon('book') %>医学课程</h2>
+      <h2>医科卷目</h2>
       <span><%= page.course_intro %></span>
       <div class="terms" role="group" aria-label="按学期筛选">
         <% for (const year of ['', ...years]) { %>
@@ -30,25 +39,25 @@
       </div>
     </div>
     <div class="course-grid">
-      <% for (const course of courses) { %>
+      <% courses.forEach((course, idx) => { %>
         <a class="course" data-year="<%= course.year %>" data-course="<%= course.name %>" href="<%= course.url %>">
-          <span class="organ <%= course.icon %>"><%- icon(course.icon) %></span>
-          <div>
+          <span class="vol-badge">卷<%= numerals[idx] || (idx + 1) %></span>
+          <div class="course-body">
             <strong><%= course.name %></strong>
-            <span><%= course.count %> 篇笔记<% if (course.term) { %>　·　<%= course.term %><% } %></span>
+            <span><%= course.count %> 篇笔记<% if (course.term) { %>　·　<%= course.term %><% } %><% if (course.year) { %>　·　<%= course.year %><% } %></span>
           </div>
-          <%- icon('arrow') %>
+          <span class="organ <%= course.icon %>" aria-hidden="true"><%- icon(course.icon) %></span>
           <small class="course-score" hidden></small>
         </a>
-      <% } %>
+      <% }) %>
     </div>
   </section>
 
   <div class="library-lower">
     <section>
       <div class="section-heading">
-        <h2><%- icon('history') %>最近更新</h2>
-        <a href="/archives/">全部归档 <%- icon('arrow') %></a>
+        <h2>新刊增补</h2>
+        <a href="/archives/">全部归档 →</a>
       </div>
       <div class="library-list">
         <% for (const post of recent) { %>
@@ -57,15 +66,15 @@
       </div>
     </section>
     <section id="research">
-      <div class="section-heading"><h2><%- icon('dna') %>科研与自学</h2></div>
+      <div class="section-heading"><h2>科研与自学</h2></div>
       <div class="library-list">
-        <p><%= page.research_intro %></p>
+        <p class="research-epigraph"><%= page.research_intro %></p>
         <% for (const [label, name] of [...page.research, ...page.essays.filter(([,name]) => tags.has(name))]) {
           const tag = tags.get(name)
           if (tag?.length) { %>
-            <a href="/<%= tag.path %>"><span><%= label %></span><small><%= tag.length %> 篇笔记</small><%- icon('arrow') %></a>
+            <a href="/<%= tag.path %>"><span><%= label %></span><small><%= tag.length %> 篇笔记</small><span class="row-arrow" aria-hidden="true">→</span></a>
           <% } else { %>
-            <div><span><%= label %></span><small>待更新</small></div>
+            <div class="pending-row"><span><%= label %></span><small>待刊</small></div>
           <% }
         } %>
       </div>
